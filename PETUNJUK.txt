@@ -1,0 +1,22 @@
+APLIKASI PEMINJAMAN ASET - PETUNJUK AWAL
+
+1. Pastikan Apache dan MySQL aktif di XAMPP.
+2. Ekstrak folder peminjaman-aset ke C:\xampp\htdocs\
+3. Buka includes/config.php. Sesuaikan DB_USER, DB_PASS, dan BASE_URL jika berbeda.
+4. Buka http://localhost/peminjaman-aset/
+
+AKUN AWAL (password mengikuti data awal SQL):
+admin / admin123
+petugas1 / petugas123
+siswa1 / siswa123
+siswa2 / siswa123
+
+CATATAN PENTING:
+- Akun awal memakai SHA-256 dari pengisian SQL. Saat login pertama berhasil, aplikasi otomatis menggantinya menjadi password_hash PHP.
+- QR pada halaman Cetak Label QR berisi kode_aset saja, misalnya LPT-0001. Library QR diambil dari CDN, jadi browser perlu koneksi internet saat membuka halaman cetak.
+- Barcode pabrik tidak dibuat otomatis; isilah dengan barcode asli jika datanya tersedia. Jangan isi dengan kode aset.
+- Sistem ini mengasumsikan prosedur dan VIEW pada database sudah berhasil dibuat sesuai langkah praktik.
+- Halaman Detail Unit Aset dipakai untuk mengisi serial number, lokasi, tahun perolehan, dan kelompok/meja per unit.
+- Cetak Label menyediakan ukuran 50x25 mm, 30x15 mm, dan flag kabel 20x50 mm. Uji hasil cetak pada printer sebelum mencetak seluruh stiker.
+- Hak akses: admin mengelola barang/pengguna/log; petugas memproses persetujuan dan pengembalian; peminjam mengajukan dan melihat riwayat.
+- Uji aplikasi lokal terlebih dahulu sebelum dipakai untuk data nyata.
